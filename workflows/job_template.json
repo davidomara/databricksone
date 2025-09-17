@@ -1,0 +1,39 @@
+{
+  "name": "dbx-101-multitask-job",
+  "tasks": [
+    {
+      "task_key": "silver_agg",
+      "notebook_task": {
+        "notebook_path": "notebooks/04_jobs_and_workflows.py",
+        "base_parameters": {
+          "silver_table": "main.training.nyc_taxi_silver"
+        }
+      },
+      "job_cluster_key": "small_job_cluster"
+    },
+    {
+      "task_key": "gold_sql",
+      "depends_on": [
+        {
+          "task_key": "silver_agg"
+        }
+      ],
+      "sql_task": {
+        "query": {
+          "warehouse_id": "<SQL_WAREHOUSE_ID>",
+          "query_text": "SELECT 1"
+        }
+      }
+    }
+  ],
+  "job_clusters": [
+    {
+      "job_cluster_key": "small_job_cluster",
+      "new_cluster": {
+        "spark_version": "13.3.x-scala2.12",
+        "num_workers": 2,
+        "node_type_id": "auto"
+      }
+    }
+  ]
+}

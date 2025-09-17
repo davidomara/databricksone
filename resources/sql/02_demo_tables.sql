@@ -1,0 +1,2 @@
+-- Register demo tables if needed
+-- Example placeholder; main logic is in notebooks.

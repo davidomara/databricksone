@@ -1,0 +1,23 @@
+{
+  "name": "dbx-101-dlt",
+  "edition": "Advanced",
+  "channel": "CURRENT",
+  "clusters": [
+    {
+      "label": "default",
+      "num_workers": 2
+    }
+  ],
+  "libraries": [
+    {
+      "notebook": {
+        "path": "notebooks/07_dlt_pipeline.py"
+      }
+    }
+  ],
+  "configuration": {
+    "input_path": "dbfs:/FileStore/databricks-101/stream/",
+    "spark.databricks.cluster.profile": "singleNode"
+  },
+  "target": "main.training"
+}
